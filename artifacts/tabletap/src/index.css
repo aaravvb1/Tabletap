@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+    --brand: #E76F51;
+    --brand-hover: #D65D40;
+    --brand-secondary: #E9C46A;
+    --brand-accent: #F4A261;
+    --ink: #264653;
+    --ink-2: #4B5563;
+    --ink-muted: #9CA3AF;
+    --bg-app: #FAFAFA;
+    --bg-kds: #F3F4F6;
+    --bg-admin: #F9FAFB;
+    --border-default: #E5E7EB;
+}
+
+body {
+    margin: 0;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-app);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: -0.02em;
+}
+
+@layer base {
+    :root {
+        --background: 0 0% 98%;
+        --foreground: 200 26% 22%;
+        --card: 0 0% 100%;
+        --card-foreground: 200 26% 22%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 200 26% 22%;
+        --primary: 14 74% 61%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 41 76% 66%;
+        --secondary-foreground: 200 26% 22%;
+        --muted: 220 14% 96%;
+        --muted-foreground: 220 9% 60%;
+        --accent: 220 14% 96%;
+        --accent-foreground: 200 26% 22%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 220 13% 91%;
+        --input: 220 13% 91%;
+        --ring: 14 74% 61%;
+        --radius: 0.75rem;
+    }
+}
+
+@theme inline {
+    --color-background: hsl(var(--background));
+    --color-foreground: hsl(var(--foreground));
+    --color-card: hsl(var(--card));
+    --color-card-foreground: hsl(var(--card-foreground));
+    --color-popover: hsl(var(--popover));
+    --color-popover-foreground: hsl(var(--popover-foreground));
+    --color-primary: hsl(var(--primary));
+    --color-primary-foreground: hsl(var(--primary-foreground));
+    --color-secondary: hsl(var(--secondary));
+    --color-secondary-foreground: hsl(var(--secondary-foreground));
+    --color-muted: hsl(var(--muted));
+    --color-muted-foreground: hsl(var(--muted-foreground));
+    --color-accent: hsl(var(--accent));
+    --color-accent-foreground: hsl(var(--accent-foreground));
+    --color-destructive: hsl(var(--destructive));
+    --color-destructive-foreground: hsl(var(--destructive-foreground));
+    --color-border: hsl(var(--border));
+    --color-input: hsl(var(--input));
+    --color-ring: hsl(var(--ring));
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+}
+
+@layer base {
+    * { border-color: hsl(var(--border)); }
+    body { background: hsl(var(--background)); color: hsl(var(--foreground)); }
+}
+
+/* Indian Veg / Non-Veg Marker */
+.veg-marker,
+.non-veg-marker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-width: 2px;
+    border-style: solid;
+    background: #fff;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+.veg-marker { border-color: #10B981; }
+.non-veg-marker { border-color: #DC2626; }
+.veg-marker::before,
+.non-veg-marker::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+}
+.veg-marker::before { background: #10B981; }
+.non-veg-marker::before { background: #DC2626; }
+
+.soft-shadow { box-shadow: 0 8px 30px rgb(0 0 0 / 0.04); }
+.brand-shadow { box-shadow: 0 4px 14px 0 rgba(231,111,81,0.39); }
+
+@keyframes softPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.75; }
+}
+.pulse-critical { animation: softPulse 1.4s ease-in-out infinite; }
+
+@keyframes riseIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.rise-in { animation: riseIn 0.35s ease-out both; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* App-level */
+.App { min-height: 100vh; }

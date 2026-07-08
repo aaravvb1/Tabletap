@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "TableTap"
+version = "1.0.0"
+id = "artifacts/tabletap"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19140
+
+[services.development]
+run = "pnpm --filter @workspace/tabletap run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/tabletap", "run", "build" ]
+publicDir = "artifacts/tabletap/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19140"
+BASE_PATH = "/"
