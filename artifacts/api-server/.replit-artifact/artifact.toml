@@ -1,0 +1,24 @@
+kind = "api"
+previewPath = "/api"
+title = "API Server"
+version = "1.0.0"
+id = "3B4_FFSkEVBkAeYMFRJ2e"
+
+[[services]]
+localPort = 8080
+name = "API Server"
+paths = ["/api"]
+
+[services.development]
+run = "PYTHONPATH=/home/runner/workspace python -m uvicorn backend.server:app --host 0.0.0.0 --port 8080 --reload --reload-dir /home/runner/workspace/backend"
+
+[services.production]
+
+[services.production.run]
+args = ["python", "-m", "uvicorn", "backend.server:app", "--host", "0.0.0.0", "--port", "8080"]
+
+[services.production.run.env]
+PYTHONPATH = "/home/runner/workspace"
+
+[services.production.health.startup]
+path = "/api/"
