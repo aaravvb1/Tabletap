@@ -1,0 +1,22 @@
+name: Extract ZIP
+
+on:
+  workflow_dispatch:  # Run manually
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Extract ZIP file
+        run: |
+          unzip -o Web-Assasset-Pack.zip
+          
+      - name: Commit and push extracted files
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add -A
+          git commit -m "Extract Web-Assasset-Pack.zip" || echo "No changes"
+          git push
